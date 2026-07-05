@@ -1,0 +1,589 @@
+﻿
+src\core\ai\index.js:12:import {
+src\core\browser\browser-detector.js:6:import { execSync }
+ from 'child_process';
+src\core\browser\browser-detector.js:7:import path from 'p
+ath';
+src\core\browser\browser-detector.js:8:import { existsSync
+ } from 'fs';
+src\core\browser\chrome-launcher.js:6:import { spawn } fro
+m 'child_process';
+src\core\browser\chrome-launcher.js:7:import path from 'pa
+th';
+src\core\browser\chrome-launcher.js:8:import { existsSync,
+ mkdirSync } from 'fs';
+src\core\browser\chrome-launcher.js:9:import { app } from 
+'electron';
+src\core\browser\cookie-manager.js:6:import { session } fr
+om 'electron';
+src\core\browser\cookie-manager.js:7:import { extractSessi
+onIdentity } from '../session-store.js';
+src\core\browser\engine-manager.js:2:const { EventEmitter 
+} = require('events');
+src\core\browser\engine-manager.js:3:const { ipcMain, app 
+} = require('electron');
+src\core\browser\engine-manager.js:4:const path = require(
+'path');
+src\core\browser\engine-manager.js:5:const fs = require('f
+s');
+src\core\browser\engine-manager.js:6:const { exec } = requ
+ire('child_process');
+src\core\browser\engine-manager.js:7:const util = require(
+'util');
+src\core\browser\engine-manager.js:10:const os = require('
+os');
+src\core\browser\engine-manager.js:149:            const {
+ exec } = require('child_process');
+src\core\browser\engine-manager.js:150:            const u
+til = require('util');
+src\core\browser\engine-selector.js:6:import { BrowserDete
+ctor } from './browser-detector.js';
+src\core\browser\engine-selector.js:7:import { ChromeLaunc
+her } from './chrome-launcher.js';
+src\core\browser\engine-selector.js:8:// import { Puppetee
+rConnector } from './puppeteer-connector.js'; // 已移除 Puppe
+teer 依赖
+src\core\browser\platform-ipc-adapter.js:6:import { ipcMai
+n } from 'electron';
+src\core\browser\platform-ipc-adapter.js:7:import { Engine
+Selector } from './engine-selector.js';
+src\core\browser\platform-ipc-adapter.js:8:import { checkU
+serLoggedInSystemChrome } from './user-data-manager.js';
+src\core\browser\platform-ipc-adapter.js:9:import { export
+AndSerializeCookies } from './cookie-manager.js';
+src\core\browser\platform-ipc-adapter.js:10:import { deser
+ializeCookies } from './cookie-manager.js';
+src\core\browser\platform-ipc-adapter.js:11:// import { in
+jectCookiesBeforeNavigation } from './cookie-injector.js';
+ // 已移除 Puppeteer 依赖
+src\core\browser\platform-ipc-adapter.js:12:// import { pr
+ePublishLoginCheck } from './login-status-checker.js'; // 
+已移除 Puppeteer 依赖
+src\core\browser\platform-regression-test.js:6:import { En
+gineSelector } from './engine-selector.js';
+src\core\browser\platform-regression-test.js:7:import { Xi
+aohongshuAdapter } from '../rpa/adapters/xiaohongshu-adapt
+er.js';
+src\core\browser\platform-regression-test.js:8:import { Do
+uyinAdapter } from '../rpa/adapters/douyin-adapter.js';
+src\core\browser\platform-regression-test.js:9:import { We
+chatChannelsAdapter } from '../rpa/adapters/wechat-channel
+s-adapter.js';
+src\core\browser\platform-regression-test.js:10:import { B
+ilibiliAdapter } from '../rpa/adapters/bilibili-adapter.js
+';
+src\core\browser\user-data-manager.js:6:import { app } fro
+m 'electron';
+src\core\browser\user-data-manager.js:7:import { existsSyn
+c, mkdirSync, readdirSync, statSync, unlinkSync, rmdirSync
+ } from 'fs';
+src\core\browser\user-data-manager.js:8:import { join } fr
+om 'path';
+src\core\database\repository\AccountRepository.js:13:impor
+t { BaseRepository, ERROR_TYPES, normalizeError } from '..
+/BaseRepository.js';
+src\core\database\repository\AccountRepository.js:14:impor
+t { cacheAvatar } from '../../../main/avatar-cache.js';
+src\core\database\repository\AccountRepository.js:15:impor
+t { guardScrapedData } from '../../../main/platform-profil
+es.js';
+src\core\database\repository\AnalyticsRepository.js:10:imp
+ort { BaseRepository } from '../BaseRepository.js';
+src\core\database\repository\EmailRepository.js:9:import {
+ BaseRepository } from '../BaseRepository.js';
+src\core\database\repository\MediaRepository.js:11:import 
+{ BaseRepository } from '../BaseRepository.js';
+src\core\database\repository\MediaRepository.js:12:import 
+fs from 'fs';
+src\core\database\repository\MediaRepository.js:13:import 
+path from 'path';
+src\core\database\repository\MediaRepository.js:14:import 
+{ app } from 'electron';
+src\core\database\repository\PublishRepository.js:11:impor
+t { BaseRepository } from '../BaseRepository.js';
+src\core\database\repository\SettingsRepository.js:11:impo
+rt { BaseRepository } from '../BaseRepository.js';
+src\core\database\repository\SettingsRepository.js:12:impo
+rt fs from 'fs';
+src\core\database\repository\SettingsRepository.js:13:impo
+rt path from 'path';
+src\core\database\repository\SettingsRepository.js:14:impo
+rt { app } from 'electron';
+src\core\database\BaseRepository.js:12:import { getDB } fr
+om './index.js';
+src\core\database\index.js:12:import Database from 'better
+-sqlite3';
+src\core\database\index.js:13:import { app } from 'electro
+n';
+src\core\database\index.js:14:import path from 'path';
+src\core\database\index.js:15:import fs from 'fs';
+src\core\database\index.js:16:import { format } from 'date
+-fns';
+src\core\database\index.js:19:import {
+src\core\ipc\index.js:6:import { ipcMain, ipcRenderer } fr
+om 'electron';
+src\core\ipc\index.js:7:import { ipcGateway } from './ipc-
+gateway.js';
+src\core\ipc\index.js:8:import { IPC_CHANNELS } from './ip
+c-registry.js';
+src\core\ipc\ipc-gateway.js:6:import { ipcMain } from 'ele
+ctron';
+src\core\ipc\ipc-gateway.js:7:import { ipcRegistrar } from
+ './index.js';
+src\core\ipc\ipc-gateway.js:8:import { IPCValidator } from
+ './ipc-validator.js';
+src\core\ipc\ipc-validator.js:6:import { IPC_CHANNELS, IPC
+_CHANNEL_VALIDATION } from './ipc-registry.js';
+src\core\playwright\PlaywrightExecutor.js:6:import { chrom
+ium } from 'playwright-core';
+src\core\playwright\PlaywrightExecutor.js:7:import path fr
+om 'path';
+src\core\playwright\PlaywrightExecutor.js:8:import { exec 
+} from 'child_process';
+src\core\playwright\PlaywrightExecutor.js:9:import { promi
+sify } from 'util';
+src\core\rpa\browser-controller.js:5:import { BrowserWindo
+w, BrowserView, app } from 'electron';
+src\core\rpa\browser-controller.js:6:import { getTLSProxyR
+ules, isTLSProxyRunning } from '../../main/tls-proxy-launc
+her.js';
+src\core\rpa\browser-controller.js:8:import { NativeIntera
+ctions } from '../../main/native-interactions.js';
+src\core\rpa\browser-controller.js:9:import { getOrCreateS
+essionProfile, buildSessionEnvironmentScript } from '../..
+/main/account-browser-manager.js';
+src\core\rpa\script-manager.js:9:import { app } from 'elec
+tron';
+src\core\rpa\script-manager.js:10:import { readFileSync, e
+xistsSync, mkdirSync, writeFileSync } from 'fs';
+src\core\rpa\script-manager.js:11:import { createHash } fr
+om 'crypto';
+src\core\rpa\script-manager.js:12:import { join } from 'pa
+th';
+src\core\rpa\script-manager.js:13:import { pathToFileURL }
+ from 'url';
+src\core\rpa\self-test.js:10:import { BrowserController } 
+from './browser-controller.js';
+src\core\rpa\self-test.js:11:import { writeFileSync, unlin
+kSync, mkdirSync } from 'fs';
+src\core\rpa\self-test.js:12:import { join } from 'path';
+src\core\rpa\self-test.js:13:import { app } from 'electron
+';
+src\core\rpa\task-status-manager.js:5:import { checkXHSSes
+sionValidity, refreshXHSSession } from '../../main/session
+-store.js';
+src\core\runtime\modules\SampleModule.js:6:import { BaseMo
+dule } from '../BaseModule.js';
+src\core\runtime\modules\TestModule.js:6:import { BaseModu
+le } from '../BaseModule.js';
+src\core\runtime\BaseModule.js:5:import { logger } from '.
+./logger/index.js';
+src\core\runtime\BaseModule.js:6:import { ModuleLifecycleS
+tate } from './types.js';
+src\core\runtime\EventBus.js:6:import { EventBus as BaseEv
+entBus } from '../event-bus/index.js';
+src\core\runtime\EventBus.js:7:import { logger } from '../
+logger/index.js';
+src\core\runtime\index.js:6:// Import Runtime Components
+src\core\runtime\index.js:7:import { runtimeKernel } from 
+'./RuntimeKernel.js';
+src\core\runtime\index.js:8:import { runtimeRegistry } fro
+m './RuntimeRegistry.js';
+src\core\runtime\index.js:9:import { lifecycleManager } fr
+om './LifecycleManager.js';
+src\core\runtime\index.js:10:import { eventBus } from './E
+ventBus.js';
+src\core\runtime\index.js:11:import { moduleManager } from
+ './ModuleManager.js';
+src\core\runtime\index.js:12:import { moduleLoader } from 
+'./ModuleLoader.js';
+src\core\runtime\index.js:13:import { moduleOrchestrator }
+ from './ModuleOrchestrator.js';
+src\core\runtime\IPCGateway.js:5:import { ipcMain } from '
+electron';
+src\core\runtime\IPCGateway.js:6:import { runtimeRegistry 
+} from './RuntimeRegistry.js';
+src\core\runtime\IPCGateway.js:7:import { logger } from '.
+./logger/index.js';
+src\core\runtime\LifecycleManager.js:6:import { logger } f
+rom '../logger/index.js';
+src\core\runtime\LifecycleManager.js:7:import { ModuleLife
+cycleState } from './types.js';
+src\core\runtime\ModuleLoader.js:6:import { logger } from 
+'../logger/index.js';
+src\core\runtime\ModuleLoader.js:7:import { ModuleLifecycl
+eState } from './types.js';
+src\core\runtime\ModuleLoader.js:8:import { moduleManager 
+} from './ModuleManager.js';
+src\core\runtime\ModuleManager.js:5:import { logger } from
+ '../logger/index.js';
+src\core\runtime\ModuleManager.js:6:import { ModuleLifecyc
+leState } from './types.js';
+src\core\runtime\ModuleManager.js:7:import { lifecycleMana
+ger } from './LifecycleManager.js';
+src\core\runtime\ModuleManager.js:8:import { runtimeRegist
+ry } from './RuntimeRegistry.js';
+src\core\runtime\ModuleManager.js:9:import { eventBus } fr
+om './EventBus.js';
+src\core\runtime\ModuleOrchestrator.js:6:import { logger }
+ from '../logger/index.js';
+src\core\runtime\ModuleOrchestrator.js:7:import { ModuleLi
+fecycleState } from './types.js';
+src\core\runtime\ModuleOrchestrator.js:8:import { moduleMa
+nager } from './ModuleManager.js';
+src\core\runtime\ModuleOrchestrator.js:9:import { moduleLo
+ader } from './ModuleLoader.js';
+src\core\runtime\RuntimeKernel.js:6:import { EventBus } fr
+om '../event-bus/index.js';
+src\core\runtime\RuntimeKernel.js:7:import { logger } from
+ '../logger/index.js';
+src\core\runtime\RuntimeKernel.js:8:import { KernelState, 
+ModuleLifecycleState } from './types.js';
+src\core\runtime\RuntimeRegistry.js:5:import { logger } fr
+om '../logger/index.js';
+src\core\runtime\RuntimeRegistry.js:6:import { ModuleLifec
+ycleState } from './types.js';
+src\core\security\index.js:6:import crypto from 'crypto';
+src\core\security\index.js:7:import fs from 'fs';
+src\core\rpa-engine.js:15:import { BrowserWindow, ipcMain 
+} from 'electron';
+src\core\rpa-engine.js:16:import os from 'os';
+src\core\rpa-engine.js:17:import { loadPendingTasks, clear
+PendingTasks, addTaskToQueue, removeTaskFromQueue, isTaskC
+ompleted } from '../core/startup-task-manager.mjs';
+src\core\rpa-engine.js:19:import { BrowserController } fro
+m './rpa/browser-controller.js';
+src\core\rpa-engine.js:20:import { ScriptManager } from '.
+/rpa/script-manager.js';
+src\core\rpa-engine.js:21:import { runRPASelfTest } from '
+./rpa/self-test.js';
+src\core\rpa-engine.js:22:import { getDB } from '../main/d
+atabase.js';
+src\core\rpa-engine.js:23:import { closeEmbeddedAccountBro
+wser, getSessionByAccountId } from '../main/account-browse
+r-manager.js';
+src\core\rpa-engine.js:24:import { extractSessionIdentity,
+ startXHSSessionKeeper } from '../main/session-store.js';
+src\core\rpa-engine.js:25:import { executePublishTask } fr
+om '../main/Publisher.js';
+src\core\rpa-engine.js:28:import { PlaywrightExecutor } fr
+om './playwright/PlaywrightExecutor.js';
+src\main\account-browser-manager.js:10:import { BrowserVie
+w, BrowserWindow } from 'electron';
+src\main\account-browser-manager.js:11:import { Fingerprin
+tGenerator } from 'fingerprint-generator';
+src\main\account-browser-manager.js:12:import path from 'p
+ath';
+src\main\account-browser-manager.js:13:import fs from 'fs'
+;
+src\main\account-browser-manager.js:14:import { app } from
+ 'electron';
+src\main\account-browser-manager.js:15:import { join, dirn
+ame } from 'path';
+src\main\account-browser-manager.js:16:import { fileURLToP
+ath } from 'url';
+src\main\account-browser-manager.js:19:import { getDB } fr
+om './database.js';
+src\main\account-browser-manager.js:20:import { attachOnbo
+ardingSniffer, teardownOnboardingSniffer } from './account
+-onboarding.js';
+src\main\account-browser-manager.js:21:import { getTLSProx
+yRules, isTLSProxyRunning } from './tls-proxy-launcher.js'
+;
+src\main\account-browser-manager.js:22:import { secureAtom
+icWriteFileSync, secureReadFileSync } from '../shared/cryp
+to-io.js';
+src\main\account-browser-manager.js:23:import { setSession
+, getSession, removeSession, hasSession, getActiveSessions
+, getAllSessions, extractSessionIdentity } from './session
+-store.js';
+src\main\account-onboarding.js:7:import { getDB } from './
+database.js';
+src\main\account-onboarding.js:8:import { BrowserWindow } 
+from 'electron';
+src\main\account-onboarding.js:9:import { PLATFORM_PROFILE
+S as PLATFORM, extractProfileFromJSON } from './platform-p
+rofiles.js';
+src\main\account-onboarding.js:10:import { upsertAccountPr
+ofile } from './account-store.js';
+src\main\account-store.js:6:import { getDB } from './datab
+ase.js';
+src\main\account-store.js:7:import { BrowserWindow } from 
+'electron';
+src\main\account-store.js:8:import { guardScrapedData } fr
+om './platform-profiles.js';
+src\main\account-store.js:9:import { cacheAvatar } from '.
+/avatar-cache.js';
+src\main\avatar-cache.js:6:import { getDB } from './databa
+se.js';
+src\main\browser-manager.js:1:import { chromium } from 'pl
+aywright-core';
+src\main\browser-manager.js:2:import { FingerprintGenerato
+r } from 'fingerprint-generator';
+src\main\browser-manager.js:3:import { FingerprintInjector
+ } from 'fingerprint-injector';
+src\main\browser-manager.js:4:import fs from 'fs';
+src\main\browser-manager.js:5:import path from 'path';
+src\main\browser-manager.js:6:import { secureAtomicWriteFi
+leSync, secureReadFileSync } from '../shared/crypto-io.js'
+;
+src\main\browser-manager.js:7:import { toPlaywright } from
+ '../shared/proxy.js';
+src\main\browser-manager.js:8:import { PLATFORM_PROFILES }
+ from './platform-profiles.js';
+src\main\core-downloader.js:2:import os from 'os';
+src\main\core-downloader.js:3:import path from 'path';
+src\main\core-downloader.js:4:import fs from 'fs';
+src\main\core-downloader.js:5:import axios from 'axios';
+src\main\core-downloader.js:6:import extract from 'extract
+-zip';
+src\main\core-downloader.js:7:import { app } from 'electro
+n';
+src\main\data-engine.js:6:import { launchSandbox, closeSan
+dbox, importCookieAndInitialize, isSandboxActive } from '.
+/browser-manager.js';
+src\main\data-engine.js:7:import { launchEmbeddedAccountBr
+owser, detachAccountBrowser, closeEmbeddedAccountBrowser, 
+getActiveSessions as getActiveNativeSessions } from './acc
+ount-browser-manager.js';
+src\main\data-engine.js:8:import { ipcMain, app } from 'el
+ectron';
+src\main\data-engine.js:9:import path from 'path';
+src\main\data-engine.js:10:import fs from 'fs';
+src\main\data-engine.js:11:import { safeDeletePartition, t
+eardownPartition } from './safe-delete.js';
+src\main\data-engine.js:12:import { getAccountRepository }
+ from '../core/database/repository/AccountRepository.js';
+src\main\data-engine.js:13:import * as cheerio from 'cheer
+io';
+src\main\data-engine.js:14:import { PLATFORM_PROFILES } fr
+om './platform-profiles.js';
+src\main\data-engine.js:15:import { guardScrapedData } fro
+m './platform-profiles.js';
+src\main\data-sync.js:6:import { ipcMain } from 'electron'
+;
+src\main\data-sync.js:7:import PlatformRegistry from './Pl
+atformRegistry.js';
+src\main\database.js:2:import Database from 'better-sqlite
+3';
+src\main\database.js:3:import { app, ipcMain } from 'elect
+ron';
+src\main\database.js:4:import path from 'path';
+src\main\database.js:5:import fs from 'fs';
+src\main\database.js:6:import { safeDeletePartition } from
+ './safe-delete.js';
+src\main\database.js:7:import { format } from 'date-fns'; 
+src\main\email-browser-manager.js:6:import { BrowserWindow
+, ipcMain } from 'electron';
+src\main\email-engine.js:6:import { ipcMain, BrowserWindow
+, dialog, safeStorage } from 'electron';
+src\main\email-engine.js:7:import { ImapFlow } from 'imapf
+low';
+src\main\email-engine.js:8:import nodemailer from 'nodemai
+ler';
+src\main\email-engine.js:9:import { simpleParser } from 'm
+ailparser';
+src\main\email-engine.js:10:import crypto from 'crypto';
+src\main\email-engine.js:11:import fs from 'fs';
+src\main\email-engine.js:12:import path from 'path';
+src\main\email-engine.js:13:import { getDB } from './datab
+ase.js';
+src\main\email-engine.js:14:import { resolveProviderConfig
+, FOLDER_MAP } from './email-providers.js';
+src\main\index.js:1:import { app, shell, BrowserWindow, ip
+cMain, dialog, protocol, net } from 'electron'
+src\main\index.js:2:import { fileURLToPath } from 'url'
+src\main\index.js:3:import { join, dirname } from 'path'
+src\main\index.js:4:import { electronApp, is } from '@elec
+tron-toolkit/utils'
+src\main\index.js:5:import icon from '../../resources/icon
+.png?asset'
+src\main\index.js:6:import path from 'path'
+src\main\index.js:7:import fs from 'fs'
+src\main\index.js:8:import { execSync, execFile } from 'ch
+ild_process'
+src\main\index.js:9:import { chromium } from 'playwright-c
+ore'
+src\main\index.js:11:// Import runtime components
+src\main\index.js:12:import { runtimeKernel } from '../cor
+e/runtime/RuntimeKernel.js'
+src\main\index.js:13:import { runtimeRegistry } from '../c
+ore/runtime/RuntimeRegistry.js'
+src\main\index.js:14:import { moduleManager } from '../cor
+e/runtime/ModuleManager.js'
+src\main\index.js:15:import { ipcGateway } from '../core/r
+untime/IPCGateway.js'
+src\main\index.js:17:// Import module implementations
+src\main\index.js:18:import { AccountModule } from '../mod
+ules/accounts/index.js'
+src\main\index.js:19:import { PublishModule } from '../mod
+ules/publish/index.js'
+src\main\index.js:20:import { AnalyticsModule } from '../m
+odules/analytics/index.js'
+src\main\index.js:21:import { MediaModule } from '../modul
+es/media/index.js'
+src\main\index.js:22:import { SettingsModule } from '../mo
+dules/settings/index.js'
+src\main\index.js:23:import { EmailModule } from '../modul
+es/email/index.js'
+src\main\index.js:24:import { CoreModule } from '../module
+s/core/index.js'
+src\main\index.js:26:// Import database and other utilitie
+s
+src\main\index.js:27:import { initDatabase, getDB } from '
+./database.js'
+src\main\index.js:28:import { startupCleanStalePartitions 
+} from './safe-delete.js'
+src\main\index.js:29:import { startTLSProxy, stopTLSProxy,
+ getTLSProxyRules } from './tls-proxy-launcher.js'
+src\main\interaction-engine.js:2:import { ipcMain, app, cl
+ipboard } from 'electron';
+src\main\interaction-engine.js:3:import path from 'path';
+src\main\interaction-engine.js:4:import { getDB } from './
+database.js'; 
+src\main\interaction-engine.js:6:import { launchSandbox, c
+loseSandbox } from './browser-manager.js';
+src\main\platform-profiles.js:6:import PlatformRegistry fr
+om './PlatformRegistry.js'
+src\main\PlatformRegistry.js:1:import path from 'path'
+src\main\PlatformRegistry.js:2:import fs from 'fs'
+src\main\Publisher.js:14: *   import { executePublishTask 
+} from './Publisher.js'
+src\main\Publisher.js:19:import crypto from 'crypto'
+src\main\safe-delete.js:9:import { remove } from 'fs-extra
+';
+src\main\safe-delete.js:10:import { readdirSync, rmSync, e
+xistsSync } from 'fs';
+src\main\safe-delete.js:11:import { join } from 'path';
+src\main\session-identity-ipc.js:8:import { ipcMain, webCo
+ntents } from 'electron'
+src\main\session-identity-ipc.js:9:import { extractSession
+Identity, getSession, getActiveSessions } from './session-
+store.js'
+src\main\test-stealth.js:1:import { launchSandbox, closeSa
+ndbox } from './browser-manager.js';
+src\main\tls-proxy-launcher.js:1:import { join } from 'pat
+h';
+src\main\tls-proxy-launcher.js:2:import { execSync } from 
+'child_process';
+src\main\tls-proxy-launcher.js:3:import electron from 'ele
+ctron';
+src\main\tls-proxy-launcher.js:5:import { existsSync } fro
+m 'fs';
+src\main\tls-proxy-launcher.js:6:import { createServer } f
+rom 'http';
+src\main\tls-proxy-launcher.js:7:import { connect as tcpCo
+nnect } from 'net';
+src\modules\accounts\index.js:11:import { BaseModule } fro
+m '../../core/runtime/BaseModule.js';
+src\modules\accounts\index.js:12:import { getAccountReposi
+tory } from '../../core/database/repository/AccountReposit
+ory.js';
+src\modules\accounts\index.js:13:import { getDB } from '..
+/../core/database/index.js';
+src\modules\analytics\index.js:11:import { BaseModule } fr
+om '../../core/runtime/BaseModule.js';
+src\modules\analytics\index.js:12:import { getAnalyticsRep
+ository } from '../../core/database/index.js';
+src\modules\core\index.js:13:import { BaseModule } from '.
+./../core/runtime/BaseModule.js';
+src\modules\core\index.js:14:import { getAccountRepository
+ } from '../../core/database/repository/AccountRepository.
+js';
+src\modules\core\index.js:15:import { getDB } from '../../
+core/database/index.js';
+src\modules\core\index.js:16:import { registerDataEngineIP
+C } from '../../main/data-engine.js';
+src\modules\core\index.js:17:import { registerEmailIPC } f
+rom '../../main/email-engine.js';
+src\modules\core\index.js:18:import { registerInteractionE
+ngineIPC } from '../../main/interaction-engine.js';
+src\modules\core\index.js:19:import { ipcMain } from 'elec
+tron';
+src\modules\email\index.js:11:import { BaseModule } from '
+../../core/runtime/BaseModule.js';
+src\modules\email\index.js:12:import { getEmailRepository 
+} from '../../core/database/repository/EmailRepository.js'
+;
+src\modules\email\index.js:13:import crypto from 'crypto';
+src\modules\email\index.js:14:import { safeStorage } from 
+'electron';
+src\modules\media\index.js:11:import { BaseModule } from '
+../../core/runtime/BaseModule.js';
+src\modules\media\index.js:12:import { getMediaRepository 
+} from '../../core/database/index.js';
+src\modules\publish\index.js:11:import { BaseModule } from
+ '../../core/runtime/BaseModule.js';
+src\modules\publish\index.js:12:import { getPublishReposit
+ory, getAccountRepository } from '../../core/database/inde
+x.js';
+src\modules\publish\index.js:13:import { executePublishTas
+k } from '../../main/Publisher.js';
+src\modules\settings\index.js:11:import { BaseModule } fro
+m '../../core/runtime/BaseModule.js';
+src\modules\settings\index.js:12:import { getSettingsRepos
+itory } from '../../core/database/index.js';
+src\plugins\baijiahao-plugin.js:5:const PlatformInterface 
+= require('../PlatformInterface')
+src\plugins\baijiahao-plugin.js:6:const path = require('pa
+th')
+src\plugins\bilibili-plugin.js:5:const PlatformInterface =
+ require('../PlatformInterface')
+src\plugins\bilibili-plugin.js:6:const path = require('pat
+h')
+src\plugins\douyin-plugin.js:5:const PlatformInterface = r
+equire('../PlatformInterface')
+src\plugins\douyin-plugin.js:6:const path = require('path'
+)
+src\plugins\index.js:5:const PlatformRegistry = require('.
+./PlatformRegistry')
+src\plugins\index.js:8:const XiaohongshuPlugin = require('
+./xiaohongshu-plugin')
+src\plugins\index.js:9:const BilibiliPlugin = require('./b
+ilibili-plugin')
+src\plugins\index.js:10:const DouyinPlugin = require('./do
+uyin-plugin')
+src\plugins\index.js:11:const KuaishouPlugin = require('./
+kuaishou-plugin')
+src\plugins\index.js:12:const BaijiahaoPlugin = require('.
+/baijiahao-plugin')
+src\plugins\index.js:13:const WechatChannelsPlugin = requi
+re('./wechat-channels-plugin')
+src\plugins\kuaishou-plugin.js:5:const PlatformInterface =
+ require('../PlatformInterface')
+src\plugins\kuaishou-plugin.js:6:const path = require('pat
+h')
+src\plugins\wechat-channels-plugin.js:5:const PlatformInte
+rface = require('../PlatformInterface')
+src\plugins\wechat-channels-plugin.js:6:const path = requi
+re('path')
+src\plugins\xiaohongshu-plugin.js:5:const PlatformInterfac
+e = require('../PlatformInterface')
+src\plugins\xiaohongshu-plugin.js:6:const path = require('
+path')
+src\plugins\xiaohongshu-plugin.js:29:    // const Xiaohong
+shuAdapter = require('./adapter')
+src\preload\index.js:1:import { contextBridge, ipcRenderer
+ } from 'electron'
+src\renderer\src\hooks\useCharCounter.js:1:import { useMem
+o } from 'react';
+src\renderer\src\hooks\useDraftAutoSave.js:1:import { useE
+ffect, useRef, useState } from 'react';
+src\renderer\src\hooks\usePersistentState.js:1:import { us
+eState, useEffect } from 'react';
+src\renderer\src\services\llmRouteService.js:6:import { cf
+ApiUrl, authHeaders } from '../config/matrixConfig';
+src\renderer\src\utils\validation.js:1:import { validateBa
+ijiahao } from '../components/BaijiahaoPanel';
+src\renderer\src\utils\validation.js:2:import { validateWe
+chatChannels } from '../components/WechatChannelsPanel';
+src\renderer\src\utils\validation.js:3:import { validateDo
+uyin } from '../components/DouyinPanel';
+src\renderer\src\utils\validation.js:4:import { validateKu
+aishou } from '../components/KuaishouPanel';
+src\renderer\src\utils\validation.js:5:import { validateBi
+libili } from '../components/BilibiliPanel';
+src\shared\crypto-io.js:5:import fs from 'fs';
+src\shared\crypto-io.js:6:import crypto from 'crypto';
+
+

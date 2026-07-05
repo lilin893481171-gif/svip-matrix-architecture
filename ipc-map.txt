@@ -1,0 +1,285 @@
+﻿
+src\core\browser\platform-ipc-adapter.js:141:  ipcMain.han
+dle('platform:publish', async (event, task) => {
+src\core\browser\platform-ipc-adapter.js:240:  ipcMain.han
+dle('platform:test-engine', async () => {
+src\core\browser\platform-ipc-adapter.js:261:  ipcMain.han
+dle('platform:get-engine-status', async () => {
+src\core\ipc\index.js:7:import { ipcGateway } from './ipc-
+gateway.js';
+src\core\ipc\index.js:24:    ipcGateway.register(event, ha
+ndler);
+src\core\ipc\index.js:31:    ipcMain.on(event, listener);
+src\core\ipc\index.js:39:    ipcGateway.unregister(event);
+src\core\ipc\ipc-gateway.js:11:export class IPCGateway {
+src\core\ipc\ipc-gateway.js:38:    ipcMain.handle(channel,
+ async (event, ...args) => {
+src\core\ipc\ipc-gateway.js:70:    ipcMain.on(channel, lis
+tener);
+src\core\ipc\ipc-gateway.js:99:export const ipcGateway = n
+ew IPCGateway();
+src\core\runtime\BaseModule.js:202:   * @param {IPCGateway
+} ipcGateway - IPC gateway instance
+src\core\runtime\BaseModule.js:205:  registerIPC(ipcGatewa
+y) {
+src\core\runtime\IPCGateway.js:2: * @file src/core/runtime
+/IPCGateway.js
+src\core\runtime\IPCGateway.js:13:export class IPCGateway 
+{
+src\core\runtime\IPCGateway.js:30:    ipcMain.handle('ipc-
+gateway-request', async (event, { channel, args }) => {
+src\core\runtime\IPCGateway.js:137:export const ipcGateway
+ = new IPCGateway();
+src\core\runtime\ModuleManager.js:122:          let ipcGat
+eway = this.registry.get('ipcGateway');
+src\core\runtime\ModuleManager.js:123:          if (!ipcGa
+teway) {
+src\core\runtime\ModuleManager.js:127:            module.r
+egisterIPC(ipcGateway);
+src\core\rpa-engine.js:871:  ipcMain.handle('execute-auto-
+publish', async (event, taskData) => {
+src\core\rpa-engine.js:880:  ipcMain.handle('set-use-playw
+right', async (event, usePlaywright) => {
+src\core\rpa-engine.js:887:  ipcMain.handle('retry-publish
+', async (event, originalTask) => {
+src\core\rpa-engine.js:895:  ipcMain.handle('get-task-stat
+s', () => taskManager.getStats());
+src\core\rpa-engine.js:897:  ipcMain.handle('get-system-in
+fo', () => ({
+src\core\rpa-engine.js:914:  ipcMain.handle('clear-task-qu
+eue', () => {
+src\core\rpa-engine.js:920:  ipcMain.handle('cancel-publis
+h-task', async (event, historyId) => {
+src\core\rpa-engine.js:925:  ipcMain.handle('takeover-publ
+ish-task', async (event, historyId) => {
+src\core\rpa-engine.js:930:  ipcMain.handle('emergency-sto
+p-all', async () => {
+src\core\rpa-engine.js:934:  ipcMain.handle('complete-manu
+al-publish', async (event, historyId) => {
+src\core\rpa-engine.js:938:  ipcMain.handle('continue-afte
+r-manual-step', async (event, historyId) => {
+src\core\rpa-engine.js:951:  ipcMain.handle('force-close-m
+anual-publish', async (event, historyId) => {
+src\core\rpa-engine.js:973:  ipcMain.handle('pause-task-qu
+eue', () => taskManager.pauseQueue());
+src\core\rpa-engine.js:974:  ipcMain.handle('resume-task-q
+ueue', () => taskManager.resumeQueue());
+src\core\rpa-engine.js:976:  ipcMain.handle('cancel-task',
+ (event, taskId) => taskManager.cancelTask(taskId));
+src\core\rpa-engine.js:979:  ipcMain.on('reconnect-task-mo
+nitor', (event, historyId) => {
+src\core\rpa-engine.js:1001:  ipcMain.on('attach-robot-vie
+w', (event, { taskId, bounds }) => {
+src\core\rpa-engine.js:1086:  ipcMain.on('detach-robot-vie
+w', (event) => {
+src\core\rpa-engine.js:1094:  ipcMain.handle('verify-rpa-a
+rmor', async (_event, accountId) => {
+src\main\data-engine.js:473:  ipcMain.handle('open-account
+-session', async (event, { platform, accountId, customUrl 
+}) => {
+src\main\data-engine.js:506:  ipcMain.handle('close-accoun
+t-session', async (event, { accountId }) => {
+src\main\data-engine.js:518:  ipcMain.handle('clear-accoun
+t-session-data', async (_event, { accountId }) => {
+src\main\data-engine.js:530:  ipcMain.handle('import-accou
+nt-cookie', async (event, payload) => {
+src\main\data-engine.js:547:  ipcMain.handle('auto-bind-ac
+count', async (event, payload) => {
+src\main\data-engine.js:563:  ipcMain.handle('get-account-
+list', async () => { 
+src\main\data-engine.js:572:  ipcMain.handle('check-accoun
+t-status', async (event, { accountId, platform }) => {
+src\main\data-engine.js:577:  ipcMain.handle('get-dashboar
+d-stats', async () => {
+src\main\data-engine.js:594:  ipcMain.handle('get-global-s
+tats', async () => {
+src\main\data-engine.js:611:  ipcMain.handle('get-risk-sta
+ts', async () => {
+src\main\data-engine.js:629:  ipcMain.handle('sync-account
+-stats', async (event, { accountId, platform }) => { 
+src\main\data-engine.js:634:  ipcMain.handle('sync-account
+-stats-all', async () => {
+src\main\data-sync.js:10:  ipcMain.handle('sync-30days-dat
+a', async (event, { accountId, platform }) => {
+src\main\database.js:251:  ipcMain.handle('db-get-accounts
+', async () => {
+src\main\database.js:265:  ipcMain.handle('db-add-account'
+, async (_, payload) => {
+src\main\database.js:287:  ipcMain.handle('db-update-accou
+nt-alias', async (_, { id, newAlias }) => {
+src\main\database.js:296:  ipcMain.handle('db-update-accou
+nt-stats', async (_, { id, followers, following, posts, to
+tal_views, real_name, username, user_id, avatar }) => {
+src\main\database.js:328:  ipcMain.handle('db-delete-accou
+nt', async (_, id) => {
+src\main\database.js:358:  ipcMain.handle('db-update-accou
+nt-group', async (_, { id, newGroup }) => {
+src\main\database.js:367:  ipcMain.handle('get-account-dat
+a-history', async (_, { accountId, platform }) => {
+src\main\email-browser-manager.js:109:  ipcMain.handle('em
+ail-browser-open', async (_e, { url }) => {
+src\main\email-browser-manager.js:118:  ipcMain.handle('em
+ail-browser-close', async () => {
+src\main\email-browser-manager.js:124:  ipcMain.handle('em
+ail-browser-get-state', async () => getPopupState());
+src\main\email-engine.js:183:  ipcMain.handle('email-accou
+nts-get', async () => {
+src\main\email-engine.js:197:  ipcMain.handle('email-accou
+nts-add', async (_, payload) => {
+src\main\email-engine.js:232:  ipcMain.handle('email-accou
+nts-remove', async (_, accountId) => {
+src\main\email-engine.js:249:  ipcMain.handle('email-accou
+nts-test', async (_, { accountId }) => {
+src\main\email-engine.js:262:  ipcMain.handle('email-accou
+nts-update', async (_, { accountId, displayName, isActive 
+}) => {
+src\main\email-engine.js:278:  ipcMain.handle('email-messa
+ges-cached', async (_, { accountId, folder }) => {
+src\main\email-engine.js:295:  ipcMain.handle('email-inbox
+-fetch', async (_, { accountId, folder = '收件箱', limit = 50
+ }) => {
+src\main\email-engine.js:407:  ipcMain.handle('email-messa
+ge-get', async (_, { accountId, uid, folder }) => {
+src\main\email-engine.js:473:  ipcMain.handle('email-folde
+rs-list', async (_, { accountId }) => {
+src\main\email-engine.js:490:  ipcMain.handle('email-mark-
+read', async (_, { accountId, uid, folder }) => {
+src\main\email-engine.js:518:  ipcMain.handle('email-mark-
+unread', async (_, { accountId, uid, folder }) => {
+src\main\email-engine.js:541:  ipcMain.handle('email-toggl
+e-star', async (_, { accountId, uid, folder, starred }) =>
+ {
+src\main\email-engine.js:562:  ipcMain.handle('email-delet
+e', async (_, { accountId, uid, folder }) => {
+src\main\email-engine.js:605:  ipcMain.handle('email-send'
+, async (_, payload) => {
+src\main\email-engine.js:662:  ipcMain.handle('email-selec
+t-attachments', async () => {
+src\main\email-engine.js:681:  ipcMain.handle('r2-upload-f
+ile', async (_, { filePath, putUrl, filename }) => {
+src\main\email-engine.js:715:  ipcMain.handle('email-idle-
+start', async (_, { accountId }) => {
+src\main\email-engine.js:742:  ipcMain.handle('email-idle-
+stop', async (_, { accountId }) => {
+src\main\index.js:15:import { ipcGateway } from '../core/r
+untime/IPCGateway.js'
+src\main\index.js:93:  await ipcGateway.init();
+src\main\index.js:114:  runtimeRegistry.register('ipcGatew
+ay', ipcGateway, {
+src\main\index.js:201:  ipcMain.on('show-toast', (event, {
+ type, title, message }) => {
+src\main\index.js:210:  ipcMain.handle('llm-request', asyn
+c (event, { url, options }) => {
+src\main\interaction-engine.js:47:  ipcMain.handle('get-me
+ssages', async () => {
+src\main\interaction-engine.js:55:  ipcMain.handle('sync-p
+latform-interactions', async (event, { accountId, platform
+, radarType }) => {
+src\main\interaction-engine.js:95:  ipcMain.handle('open-r
+eply-session', async (event, payload) => {
+src\main\session-identity-ipc.js:20:  ipcMain.handle('iden
+tity:extract-session', async (_event, { accountId, webCont
+entsId }) => {
+src\main\session-identity-ipc.js:36:  ipcMain.handle('iden
+tity:request-extract', async () => {
+src\modules\accounts\index.js:195:  registerIPC(ipcGateway
+) {
+src\modules\accounts\index.js:197:    ipcGateway.handle('d
+atabase:getAccounts', async () => {
+src\modules\accounts\index.js:206:    ipcGateway.handle('d
+atabase:addAccount', async (event, payload) => {
+src\modules\accounts\index.js:225:    ipcGateway.handle('d
+atabase:updateAccountAlias', async (event, { id, newAlias 
+}) => {
+src\modules\accounts\index.js:234:    ipcGateway.handle('d
+atabase:updateAccountStats', async (event, { id, ...stats 
+}) => {
+src\modules\accounts\index.js:249:    ipcGateway.handle('d
+atabase:deleteAccount', async (event, id) => {
+src\modules\accounts\index.js:259:    ipcGateway.handle('d
+atabase:updateAccountGroup', async (event, { id, newGroup 
+}) => {
+src\modules\accounts\index.js:268:    ipcGateway.handle('g
+et-account-data-history', async (event, { accountId, platf
+orm }) => {
+src\modules\analytics\index.js:164:  registerIPC(ipcGatewa
+y) {
+src\modules\analytics\index.js:166:    ipcGateway.handle('
+analytics:getMessages', async () => {
+src\modules\analytics\index.js:175:    ipcGateway.handle('
+analytics:getUnreplied', async () => {
+src\modules\analytics\index.js:184:    ipcGateway.handle('
+analytics:getPlatformStats', async () => {
+src\modules\analytics\index.js:193:    ipcGateway.handle('
+analytics:getTimeSeries', async (event, days = 30) => {
+src\modules\core\index.js:92:  registerIPC(ipcGateway) {
+src\modules\core\index.js:95:    ipcGateway.handle('db-get
+-accounts', async () => {
+src\modules\core\index.js:104:    ipcGateway.handle('db-ad
+d-account', async (event, payload) => {
+src\modules\core\index.js:117:    ipcGateway.handle('db-up
+date-account-alias', async (event, { id, newAlias }) => {
+src\modules\core\index.js:128:    ipcGateway.handle('db-up
+date-account-stats', async (event, { id, followers, follow
+ing, posts, total_views, real_name, username, user_id, ava
+tar }) => {
+src\modules\core\index.js:140:    ipcGateway.handle('db-de
+lete-account', async (event, id) => {
+src\modules\core\index.js:150:    ipcGateway.handle('db-up
+date-account-group', async (event, { id, newGroup }) => {
+src\modules\core\index.js:160:    ipcGateway.handle('get-a
+ccount-data-history', async (event, { accountId, platform 
+}) => {
+src\modules\email\index.js:267:  registerIPC(ipcGateway) {
+src\modules\email\index.js:269:    ipcGateway.handle('emai
+l:accounts:get', async () => {
+src\modules\email\index.js:279:    ipcGateway.handle('emai
+l:accounts:add', async (event, payload) => {
+src\modules\email\index.js:297:    ipcGateway.handle('emai
+l:accounts:remove', async (event, accountId) => {
+src\modules\email\index.js:306:    ipcGateway.handle('emai
+l:accounts:update', async (event, { accountId, displayName
+, isActive }) => {
+src\modules\email\index.js:323:    ipcGateway.handle('emai
+l:messages:cached', async (event, { accountId, folder }) =
+> {
+src\modules\email\index.js:333:    ipcGateway.handle('emai
+l:message:get', async (event, { accountId, uid, folder }) 
+=> {
+src\modules\email\index.js:345:    ipcGateway.handle('emai
+l:mark:read', async (event, { accountId, uid, folder }) =>
+ {
+src\modules\email\index.js:354:    ipcGateway.handle('emai
+l:mark:unread', async (event, { accountId, uid, folder }) 
+=> {
+src\modules\email\index.js:363:    ipcGateway.handle('emai
+l:toggle:star', async (event, { accountId, uid, folder, st
+arred }) => {
+src\modules\email\index.js:372:    ipcGateway.handle('emai
+l:delete', async (event, { accountId, uid, folder }) => {
+src\modules\media\index.js:192:  registerIPC(ipcGateway) {
+src\modules\media\index.js:194:    ipcGateway.handle('medi
+a:scanFolder', async (event, { folderPath }) => {
+src\modules\media\index.js:203:    ipcGateway.handle('medi
+a:saveTempCover', async (event, base64Data) => {
+src\modules\publish\index.js:166:  registerIPC(ipcGateway)
+ {
+src\modules\publish\index.js:168:    ipcGateway.handle('pu
+blish:getVideos', async (event, accountId) => {
+src\modules\publish\index.js:177:    ipcGateway.handle('pu
+blish:getMetrics', async (event, videoId) => {
+src\modules\publish\index.js:186:    ipcGateway.handle('pu
+blish:getDailyStats', async (event, { accountId, platform 
+}) => {
+src\modules\publish\index.js:195:    ipcGateway.handle('pu
+blish:getAccountStats', async (event, accountId) => {
+src\modules\settings\index.js:201:  registerIPC(ipcGateway
+) {
+src\modules\settings\index.js:203:    ipcGateway.handle('s
+ettings:getAll', async () => {
+src\modules\settings\index.js:212:    ipcGateway.handle('s
+ettings:get', async (event, key) => {
+src\modules\settings\index.js:221:    ipcGateway.handle('s
+ettings:set', async (event, { key, value }) => {
+
+

@@ -1,0 +1,331 @@
+﻿
+src\core\database\repository\AccountRepository.js:2: * @fi
+le AccountRepository.js
+src\core\database\repository\AccountRepository.js:13:impor
+t { BaseRepository, ERROR_TYPES, normalizeError } from '..
+/BaseRepository.js';
+src\core\database\repository\AccountRepository.js:21:expor
+t class AccountRepository extends BaseRepository {
+src\core\database\repository\AccountRepository.js:151:    
+  console.error(`[AccountRepository] 入库失败 #${accountId}:`,
+ e.message);
+src\core\database\repository\AccountRepository.js:383:expo
+rt function getAccountRepository() {
+src\core\database\repository\AccountRepository.js:385:    
+instance = new AccountRepository();
+src\core\database\repository\AnalyticsRepository.js:2: * @
+file AnalyticsRepository.js
+src\core\database\repository\AnalyticsRepository.js:10:imp
+ort { BaseRepository } from '../BaseRepository.js';
+src\core\database\repository\AnalyticsRepository.js:12:exp
+ort class AnalyticsRepository extends BaseRepository {
+src\core\database\repository\AnalyticsRepository.js:243:ex
+port function getAnalyticsRepository() {
+src\core\database\repository\AnalyticsRepository.js:245:  
+  instance = new AnalyticsRepository();
+src\core\database\repository\EmailRepository.js:2: * @file
+ EmailRepository.js
+src\core\database\repository\EmailRepository.js:9:import {
+ BaseRepository } from '../BaseRepository.js';
+src\core\database\repository\EmailRepository.js:11:export 
+class EmailRepository extends BaseRepository {
+src\core\database\repository\EmailRepository.js:342:export
+ function getEmailRepository() {
+src\core\database\repository\EmailRepository.js:344:    in
+stance = new EmailRepository();
+src\core\database\repository\MediaRepository.js:2: * @file
+ MediaRepository.js
+src\core\database\repository\MediaRepository.js:11:import 
+{ BaseRepository } from '../BaseRepository.js';
+src\core\database\repository\MediaRepository.js:16:export 
+class MediaRepository extends BaseRepository {
+src\core\database\repository\MediaRepository.js:40:      c
+onsole.error('[MediaRepository] 创建表失败:', e.message);
+src\core\database\repository\MediaRepository.js:79:       
+ console.error('[MediaRepository] 删除封面文件失败:', e.message);
+src\core\database\repository\MediaRepository.js:106:      
+  console.error('[MediaRepository] 清理封面失败:', e.message);
+src\core\database\repository\MediaRepository.js:223:      
+console.error('[MediaRepository] 删除文件失败:', e.message);
+src\core\database\repository\MediaRepository.js:236:      
+console.error('[MediaRepository] 创建目录失败:', e.message);
+src\core\database\repository\MediaRepository.js:244:export
+ function getMediaRepository() {
+src\core\database\repository\MediaRepository.js:246:    in
+stance = new MediaRepository();
+src\core\database\repository\PublishRepository.js:2: * @fi
+le PublishRepository.js
+src\core\database\repository\PublishRepository.js:11:impor
+t { BaseRepository } from '../BaseRepository.js';
+src\core\database\repository\PublishRepository.js:13:expor
+t class PublishRepository extends BaseRepository {
+src\core\database\repository\PublishRepository.js:240:expo
+rt function getPublishRepository() {
+src\core\database\repository\PublishRepository.js:242:    
+instance = new PublishRepository();
+src\core\database\repository\SettingsRepository.js:2: * @f
+ile SettingsRepository.js
+src\core\database\repository\SettingsRepository.js:11:impo
+rt { BaseRepository } from '../BaseRepository.js';
+src\core\database\repository\SettingsRepository.js:16:expo
+rt class SettingsRepository extends BaseRepository {
+src\core\database\repository\SettingsRepository.js:38:    
+  console.error('[SettingsRepository] 创建表失败:', e.message);
+src\core\database\repository\SettingsRepository.js:300:exp
+ort function getSettingsRepository() {
+src\core\database\repository\SettingsRepository.js:302:   
+ instance = new SettingsRepository();
+src\core\database\BaseRepository.js:2: * @file BaseReposit
+ory.js
+src\core\database\BaseRepository.js:71:export class BaseRe
+pository {
+src\core\database\index.js:3: * @description 统一数据库访问入口 - S
+print 2 Repository Pattern 架构
+src\core\database\index.js:8: *   - 导出所有 Repository
+src\core\database\index.js:142:// 延迟导入 Repository 类以避免循环依赖
+src\core\database\index.js:143:let accountRepository = nul
+l;
+src\core\database\index.js:144:let emailRepository = null;
+src\core\database\index.js:145:let publishRepository = nul
+l;
+src\core\database\index.js:146:let analyticsRepository = n
+ull;
+src\core\database\index.js:147:let mediaRepository = null;
+src\core\database\index.js:148:let settingsRepository = nu
+ll;
+src\core\database\index.js:150:export function getAccountR
+epository() {
+src\core\database\index.js:151:  if (!accountRepository) {
+src\core\database\index.js:153:    import('./repository/Ac
+countRepository.js').then(module => {
+src\core\database\index.js:154:      accountRepository = n
+ew module.AccountRepository();
+src\core\database\index.js:156:      console.error('Failed
+ to load AccountRepository:', err);
+src\core\database\index.js:159:  return accountRepository;
+src\core\database\index.js:162:export function getEmailRep
+ository() {
+src\core\database\index.js:163:  if (!emailRepository) {
+src\core\database\index.js:164:    import('./repository/Em
+ailRepository.js').then(module => {
+src\core\database\index.js:165:      emailRepository = new
+ module.EmailRepository();
+src\core\database\index.js:167:      console.error('Failed
+ to load EmailRepository:', err);
+src\core\database\index.js:170:  return emailRepository;
+src\core\database\index.js:173:export function getPublishR
+epository() {
+src\core\database\index.js:174:  if (!publishRepository) {
+src\core\database\index.js:175:    import('./repository/Pu
+blishRepository.js').then(module => {
+src\core\database\index.js:176:      publishRepository = n
+ew module.PublishRepository();
+src\core\database\index.js:178:      console.error('Failed
+ to load PublishRepository:', err);
+src\core\database\index.js:181:  return publishRepository;
+src\core\database\index.js:184:export function getAnalytic
+sRepository() {
+src\core\database\index.js:185:  if (!analyticsRepository)
+ {
+src\core\database\index.js:186:    import('./repository/An
+alyticsRepository.js').then(module => {
+src\core\database\index.js:187:      analyticsRepository =
+ new module.AnalyticsRepository();
+src\core\database\index.js:189:      console.error('Failed
+ to load AnalyticsRepository:', err);
+src\core\database\index.js:192:  return analyticsRepositor
+y;
+src\core\database\index.js:195:export function getMediaRep
+ository() {
+src\core\database\index.js:196:  if (!mediaRepository) {
+src\core\database\index.js:197:    import('./repository/Me
+diaRepository.js').then(module => {
+src\core\database\index.js:198:      mediaRepository = new
+ module.MediaRepository();
+src\core\database\index.js:200:      console.error('Failed
+ to load MediaRepository:', err);
+src\core\database\index.js:203:  return mediaRepository;
+src\core\database\index.js:206:export function getSettings
+Repository() {
+src\core\database\index.js:207:  if (!settingsRepository) 
+{
+src\core\database\index.js:208:    import('./repository/Se
+ttingsRepository.js').then(module => {
+src\core\database\index.js:209:      settingsRepository = 
+new module.SettingsRepository();
+src\core\database\index.js:211:      console.error('Failed
+ to load SettingsRepository:', err);
+src\core\database\index.js:214:  return settingsRepository
+;
+src\core\database\index.js:218:export { ERROR_TYPES, norma
+lizeError, withTransaction } from './BaseRepository.js';
+src\main\data-engine.js:12:import { getAccountRepository }
+ from '../core/database/repository/AccountRepository.js';
+src\modules\accounts\index.js:12:import { getAccountReposi
+tory } from '../../core/database/repository/AccountReposit
+ory.js';
+src\modules\accounts\index.js:21:    this.repository = get
+AccountRepository();
+src\modules\accounts\index.js:28:    return this.repositor
+y.getAllAccounts();
+src\modules\accounts\index.js:35:    return this.repositor
+y.getAccountById(id);
+src\modules\accounts\index.js:42:    return this.repositor
+y.createAccount(alias, platform, group_name, custom_url);
+src\modules\accounts\index.js:52:      this.repository.upd
+ateAccountAlias(accountId, alias);
+src\modules\accounts\index.js:55:      this.repository.upd
+ateAccountGroup(accountId, group_name);
+src\modules\accounts\index.js:68:    this.repository.delet
+eAccount(accountId);
+src\modules\accounts\index.js:75:    this.repository.updat
+eAccountStatus(accountId, status);
+src\modules\accounts\index.js:83:    await this.repository
+.upsertAccountProfile(accountId, stats, {
+src\modules\accounts\index.js:93:    return this.repositor
+y.getAccountDataHistory(accountId, platform);
+src\modules\accounts\index.js:100:    return this.reposito
+ry.getDashboardStats();
+src\modules\accounts\index.js:107:    return this.reposito
+ry.getRiskStats();
+src\modules\analytics\index.js:12:import { getAnalyticsRep
+ository } from '../../core/database/index.js';
+src\modules\analytics\index.js:20:    this.repository = ge
+tAnalyticsRepository();
+src\modules\analytics\index.js:27:    return this.reposito
+ry.getAllMessages();
+src\modules\analytics\index.js:34:    return this.reposito
+ry.getMessagesByAccount(accountAlias, platform);
+src\modules\analytics\index.js:41:    return this.reposito
+ry.getUnrepliedMessages();
+src\modules\analytics\index.js:48:    return this.reposito
+ry.createMessage(messageData);
+src\modules\analytics\index.js:55:    this.repository.upda
+teMessageReply(messageId, replyContent, status);
+src\modules\analytics\index.js:62:    return this.reposito
+ry.getPlatformAnalytics();
+src\modules\analytics\index.js:69:    return this.reposito
+ry.getTimeSeriesData(days);
+src\modules\analytics\index.js:76:    return this.reposito
+ry.getAccountStatsSummary(accountId);
+src\modules\core\index.js:14:import { getAccountRepository
+ } from '../../core/database/repository/AccountRepository.
+js';
+src\modules\core\index.js:26:    this.accountRepo = getAcc
+ountRepository();
+src\modules\core\index.js:120:        const accRepo = getA
+ccountRepository();
+src\modules\core\index.js:130:        const accRepo = getA
+ccountRepository();
+src\modules\core\index.js:142:        const accRepo = getA
+ccountRepository();
+src\modules\core\index.js:152:        const accRepo = getA
+ccountRepository();
+src\modules\email\index.js:12:import { getEmailRepository 
+} from '../../core/database/repository/EmailRepository.js'
+;
+src\modules\email\index.js:22:    this.repository = getEma
+ilRepository();
+src\modules\email\index.js:67:    return this.repository.g
+etAllEmailAccounts();
+src\modules\email\index.js:74:    return this.repository.g
+etEmailAccountById(id);
+src\modules\email\index.js:84:    return this.repository.c
+reateEmailAccount({
+src\modules\email\index.js:103:    this.repository.updateE
+mailAccount(id, updates);
+src\modules\email\index.js:110:    this.repository.deleteE
+mailAccount(id);
+src\modules\email\index.js:117:    return this.repository.
+getEmailMessages(accountId, folder, limit);
+src\modules\email\index.js:124:    return this.repository.
+getEmailMessageById(accountId, uid, folder);
+src\modules\email\index.js:131:    return this.repository.
+getEmailBody(accountId, uid, folder);
+src\modules\email\index.js:138:    this.repository.markEma
+ilRead(accountId, uid, folder, isRead);
+src\modules\email\index.js:145:    this.repository.markEma
+ilStarred(accountId, uid, folder, isStarred);
+src\modules\email\index.js:152:    this.repository.deleteE
+mailMessage(accountId, uid, folder);
+src\modules\email\index.js:159:    return this.repository.
+getEmailDrafts(accountId);
+src\modules\email\index.js:166:    return this.repository.
+createEmailDraft(accountId, {
+src\modules\email\index.js:179:    return this.repository.
+getUnreadCount(accountId, folder);
+src\modules\media\index.js:12:import { getMediaRepository 
+} from '../../core/database/index.js';
+src\modules\media\index.js:20:    this.repository = getMed
+iaRepository();
+src\modules\media\index.js:27:    return this.repository.s
+aveTempCover(filePath, fileName, fileSize, fileType);
+src\modules\media\index.js:34:    return this.repository.g
+etTempCovers();
+src\modules\media\index.js:41:    this.repository.deleteTe
+mpCover(id);
+src\modules\media\index.js:48:    return this.repository.c
+leanupOldTempCovers();
+src\modules\media\index.js:55:    return this.repository.s
+canMediaFolder(folderPath);
+src\modules\media\index.js:62:    this.repository.saveAvat
+arCache(accountId, base64Data);
+src\modules\media\index.js:69:    return this.repository.g
+etAvatarCache(accountId);
+src\modules\media\index.js:76:    return this.repository.h
+asAvatarCache(accountId);
+src\modules\media\index.js:83:    return this.repository.g
+etUserDataPath();
+src\modules\media\index.js:90:    return this.repository.g
+etBrowserProfilePath(accountId);
+src\modules\media\index.js:97:    return this.repository.f
+ileExists(filePath);
+src\modules\media\index.js:104:    return this.repository.
+deleteFile(filePath);
+src\modules\publish\index.js:12:import { getPublishReposit
+ory, getAccountRepository } from '../../core/database/inde
+x.js';
+src\modules\publish\index.js:21:    this.publishRepo = get
+PublishRepository();
+src\modules\publish\index.js:22:    this.accountRepo = get
+AccountRepository();
+src\modules\settings\index.js:12:import { getSettingsRepos
+itory } from '../../core/database/index.js';
+src\modules\settings\index.js:20:    this.repository = get
+SettingsRepository();
+src\modules\settings\index.js:27:    return this.repositor
+y.getAllSettings();
+src\modules\settings\index.js:34:    return this.repositor
+y.getSetting(key, defaultValue);
+src\modules\settings\index.js:41:    this.repository.setSe
+tting(key, value);
+src\modules\settings\index.js:48:    this.repository.bulkS
+etSettings(settings);
+src\modules\settings\index.js:55:    this.repository.delet
+eSetting(key);
+src\modules\settings\index.js:61:    return this.repositor
+y.getTheme();
+src\modules\settings\index.js:65:    this.repository.setTh
+eme(theme);
+src\modules\settings\index.js:71:    return this.repositor
+y.getLanguage();
+src\modules\settings\index.js:75:    this.repository.setLa
+nguage(lang);
+src\modules\settings\index.js:81:    return this.repositor
+y.isAutoCheckUpdateEnabled();
+src\modules\settings\index.js:85:    this.repository.setAu
+toCheckUpdate(enabled);
+src\modules\settings\index.js:91:    return this.repositor
+y.isNotificationEnabled();
+src\modules\settings\index.js:95:    this.repository.setNo
+tificationEnabled(enabled);
+src\modules\settings\index.js:101:    return this.reposito
+ry.isDebugMode();
+src\modules\settings\index.js:105:    this.repository.setD
+ebugMode(enabled);
+src\modules\settings\index.js:109:    return this.reposito
+ry.getLogLevel();
+src\modules\settings\index.js:113:    this.repository.setL
+ogLevel(level);
+
+

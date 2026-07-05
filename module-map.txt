@@ -1,0 +1,324 @@
+﻿
+src\core\runtime\modules\SampleModule.js:2: * @file src/co
+re/runtime/modules/SampleModule.js
+src\core\runtime\modules\TestModule.js:2: * @file src/core
+/runtime/modules/TestModule.js
+src\core\runtime\BaseModule.js:3: * @description Runtime B
+ase Module - Foundation class for runtime modules
+src\core\runtime\BaseModule.js:10: * Foundation class that
+ all runtime modules should extend
+src\core\runtime\index.js:11:import { moduleManager } from
+ './ModuleManager.js';
+src\core\runtime\index.js:29:export { ModuleManager, modul
+eManager } from './ModuleManager.js';
+src\core\runtime\index.js:95:  runtimeRegistry.register('m
+oduleManager', moduleManager, {
+src\core\runtime\index.js:137:  moduleManager: moduleManag
+er,
+src\core\runtime\IPCGateway.js:124:  registerModuleIPC(mod
+ule) {
+src\core\runtime\LifecycleManager.js:179:  registerModuleL
+ifecycle(module, options = {}) {
+src\core\runtime\ModuleLoader.js:8:import { moduleManager 
+} from './ModuleManager.js';
+src\core\runtime\ModuleLoader.js:12: * Handles dynamic loa
+ding, discovery, and validation of runtime modules
+src\core\runtime\ModuleLoader.js:19:    this.loadedModules
+ = new Map();
+src\core\runtime\ModuleLoader.js:21:    this.moduleManager
+ = moduleManager;
+src\core\runtime\ModuleLoader.js:36:      if (this.loadedM
+odules.has(moduleId)) {
+src\core\runtime\ModuleLoader.js:38:        return this.lo
+adedModules.get(moduleId);
+src\core\runtime\ModuleLoader.js:55:      this.loadedModul
+es.set(moduleId, moduleInstance);
+src\core\runtime\ModuleLoader.js:67:   * Load multiple mod
+ules
+src\core\runtime\ModuleLoader.js:69:   * @returns {Promise
+<Array>} Array of loaded modules
+src\core\runtime\ModuleLoader.js:71:  async loadModules(mo
+duleConfigs) {
+src\core\runtime\ModuleLoader.js:72:    const loadedModule
+s = [];
+src\core\runtime\ModuleLoader.js:77:        loadedModules.
+push({
+src\core\runtime\ModuleLoader.js:90:    return loadedModul
+es;
+src\core\runtime\ModuleLoader.js:100:  async installModule
+(moduleId, modulePath, context = {}) {
+src\core\runtime\ModuleLoader.js:108:      await this.modu
+leManager.install(moduleId, module, context);
+src\core\runtime\ModuleLoader.js:131:      const module = 
+await this.installModule(moduleId, modulePath, context);
+src\core\runtime\ModuleLoader.js:134:      await this.modu
+leManager.register(moduleId, context);
+src\core\runtime\ModuleLoader.js:137:      await this.modu
+leManager.init(moduleId, context);
+src\core\runtime\ModuleLoader.js:140:      await this.modu
+leManager.start(moduleId, context);
+src\core\runtime\ModuleLoader.js:188:      const state = t
+his.moduleManager.getModuleState(moduleId);
+src\core\runtime\ModuleLoader.js:190:        await this.mo
+duleManager.stop(moduleId, context);
+src\core\runtime\ModuleLoader.js:194:      if (this.module
+Manager.isModuleInstalled(moduleId)) {
+src\core\runtime\ModuleLoader.js:195:        await this.mo
+duleManager.destroy(moduleId, context);
+src\core\runtime\ModuleLoader.js:198:      // Remove from 
+loaded modules
+src\core\runtime\ModuleLoader.js:199:      this.loadedModu
+les.delete(moduleId);
+src\core\runtime\ModuleLoader.js:210:   * Get loaded modul
+es
+src\core\runtime\ModuleLoader.js:211:   * @returns {Map<st
+ring, Object>} Map of loaded modules
+src\core\runtime\ModuleLoader.js:213:  getLoadedModules() 
+{
+src\core\runtime\ModuleLoader.js:214:    return new Map(th
+is.loadedModules);
+src\core\runtime\ModuleLoader.js:223:    return this.loade
+dModules.has(moduleId);
+src\core\runtime\ModuleLoader.js:232:      loaded: this.lo
+adedModules.size,
+src\core\runtime\ModuleLoader.js:233:      installed: this
+.moduleManager.getModules().size
+src\core\runtime\ModuleManager.js:2: * @file src/core/runt
+ime/ModuleManager.js
+src\core\runtime\ModuleManager.js:15:export class ModuleMa
+nager {
+src\core\runtime\ModuleManager.js:17:   * Create a ModuleM
+anager instance
+src\core\runtime\ModuleManager.js:20:    this.modules = ne
+w Map();
+src\core\runtime\ModuleManager.js:34:    if (this.modules.
+has(moduleId)) {
+src\core\runtime\ModuleManager.js:74:      this.lifecycleM
+anager.registerModuleLifecycle(module, { name: moduleId })
+;
+src\core\runtime\ModuleManager.js:77:      this.modules.se
+t(moduleId, {
+src\core\runtime\ModuleManager.js:102:    const moduleEntr
+y = this.modules.get(moduleId);
+src\core\runtime\ModuleManager.js:152:    const moduleEntr
+y = this.modules.get(moduleId);
+src\core\runtime\ModuleManager.js:186:    const moduleEntr
+y = this.modules.get(moduleId);
+src\core\runtime\ModuleManager.js:220:    const moduleEntr
+y = this.modules.get(moduleId);
+src\core\runtime\ModuleManager.js:254:    const moduleEntr
+y = this.modules.get(moduleId);
+src\core\runtime\ModuleManager.js:274:      this.modules.d
+elete(moduleId);
+src\core\runtime\ModuleManager.js:289:  getModuleState(mod
+uleId) {
+src\core\runtime\ModuleManager.js:290:    const moduleEntr
+y = this.modules.get(moduleId);
+src\core\runtime\ModuleManager.js:295:   * Get all modules
+src\core\runtime\ModuleManager.js:296:   * @returns {Map<s
+tring, Object>} Map of all modules
+src\core\runtime\ModuleManager.js:298:  getModules() {
+src\core\runtime\ModuleManager.js:299:    return new Map(t
+his.modules);
+src\core\runtime\ModuleManager.js:308:    return this.modu
+les.has(moduleId);
+src\core\runtime\ModuleManager.js:317:      total: this.mo
+dules.size,
+src\core\runtime\ModuleManager.js:321:    for (const [, mo
+duleEntry] of this.modules) {
+src\core\runtime\ModuleManager.js:331:export const moduleM
+anager = new ModuleManager();
+src\core\runtime\ModuleOrchestrator.js:8:import { moduleMa
+nager } from './ModuleManager.js';
+src\core\runtime\ModuleOrchestrator.js:21:    this.moduleM
+anager = moduleManager;
+src\core\runtime\ModuleOrchestrator.js:29:   * @param {Arr
+ay<Object>} moduleSequence - Sequence of modules to orches
+trate
+src\core\runtime\ModuleOrchestrator.js:32:  createPlan(pla
+nId, moduleSequence) {
+src\core\runtime\ModuleOrchestrator.js:35:      modules: m
+oduleSequence,
+src\core\runtime\ModuleOrchestrator.js:63:    this.logger.
+info(`📦 Modules to orchestrate: ${plan.modules.length}`);
+src\core\runtime\ModuleOrchestrator.js:69:      // Execute
+ modules in sequence
+src\core\runtime\ModuleOrchestrator.js:70:      for (const
+ moduleConfig of plan.modules) {
+src\core\runtime\ModuleOrchestrator.js:71:        const re
+sult = await this._executeModuleStep(moduleConfig, context
+);
+src\core\runtime\ModuleOrchestrator.js:101:  async _execut
+eModuleStep(moduleConfig, context) {
+src\core\runtime\ModuleOrchestrator.js:110:        const d
+epState = this.moduleManager.getModuleState(depId);
+src\core\runtime\ModuleOrchestrator.js:126:          modul
+e = await this.moduleLoader.installModule(id, path, {
+src\core\runtime\ModuleOrchestrator.js:142:          await
+ this.moduleManager.stop(id, context);
+src\core\runtime\ModuleOrchestrator.js:147:          await
+ this.moduleManager.destroy(id, context);
+src\core\runtime\ModuleOrchestrator.js:184:   * Start mult
+iple modules in parallel
+src\core\runtime\ModuleOrchestrator.js:189:  async startMo
+dulesParallel(moduleConfigs, context = {}) {
+src\core\runtime\ModuleOrchestrator.js:190:    this.logger
+.info(`ParallelGroup starting ${moduleConfigs.length} modu
+les`);
+src\core\runtime\ModuleOrchestrator.js:221:   * Stop all r
+unning modules
+src\core\runtime\ModuleOrchestrator.js:225:  async stopAll
+Modules(context = {}) {
+src\core\runtime\ModuleOrchestrator.js:226:    this.logger
+.info('🛑 Stopping all modules');
+src\core\runtime\ModuleOrchestrator.js:228:    const modul
+es = this.moduleManager.getModules();
+src\core\runtime\ModuleOrchestrator.js:231:    // Stop mod
+ules in reverse order
+src\core\runtime\ModuleOrchestrator.js:232:    const modul
+eIds = Array.from(modules.keys()).reverse();
+src\core\runtime\ModuleOrchestrator.js:236:        const s
+tate = this.moduleManager.getModuleState(moduleId);
+src\core\runtime\ModuleOrchestrator.js:238:          await
+ this.moduleManager.stop(moduleId, context);
+src\core\runtime\ModuleOrchestrator.js:252:    this.logger
+.info(`✅ All modules stopped: ${successCount}/${moduleIds.
+length}`);
+src\core\runtime\ModuleOrchestrator.js:263:   * Destroy al
+l modules
+src\core\runtime\ModuleOrchestrator.js:267:  async destroy
+AllModules(context = {}) {
+src\core\runtime\ModuleOrchestrator.js:268:    this.logger
+.info('💣 Destroying all modules');
+src\core\runtime\ModuleOrchestrator.js:270:    const modul
+es = this.moduleManager.getModules();
+src\core\runtime\ModuleOrchestrator.js:273:    // Destroy 
+modules in reverse order
+src\core\runtime\ModuleOrchestrator.js:274:    const modul
+eIds = Array.from(modules.keys()).reverse();
+src\core\runtime\ModuleOrchestrator.js:278:        await t
+his.moduleManager.destroy(moduleId, context);
+src\core\runtime\ModuleOrchestrator.js:291:    this.logger
+.info(`✅ All modules destroyed: ${successCount}/${moduleId
+s.length}`);
+src\core\runtime\ModuleOrchestrator.js:334:      modules: 
+this.moduleManager.getModules().size,
+src\core\runtime\ModuleOrchestrator.js:335:      loaded: t
+his.moduleLoader.getLoadedModules().size
+src\core\runtime\RuntimeKernel.js:23:    this.modules = ne
+w Map();
+src\core\runtime\RuntimeKernel.js:107:      // Shutdown al
+l modules and components
+src\core\runtime\RuntimeKernel.js:108:      await this._sh
+utdownModules();
+src\core\runtime\RuntimeKernel.js:134:   * Shutdown all mo
+dules
+src\core\runtime\RuntimeKernel.js:138:  async _shutdownMod
+ules() {
+src\core\runtime\RuntimeKernel.js:139:    // Shutdown modu
+les in reverse dependency order
+src\core\runtime\RuntimeKernel.js:140:    const shutdownOr
+der = Array.from(this.modules.keys()).reverse();
+src\core\runtime\RuntimeKernel.js:144:        const module
+ = this.modules.get(moduleId);
+src\core\runtime\RuntimeKernel.js:215:  registerModule(id,
+ module) {
+src\core\runtime\RuntimeKernel.js:216:    if (this.modules
+.has(id)) {
+src\core\runtime\RuntimeKernel.js:220:    this.modules.set
+(id, module);
+src\core\runtime\RuntimeKernel.js:239:    return this.modu
+les.get(id);
+src\core\runtime\RuntimeKernel.js:260:      moduleCount: t
+his.modules.size
+src\main\index.js:14:import { moduleManager } from '../cor
+e/runtime/ModuleManager.js'
+src\main\index.js:18:import { AccountModule } from '../mod
+ules/accounts/index.js'
+src\main\index.js:19:import { PublishModule } from '../mod
+ules/publish/index.js'
+src\main\index.js:20:import { AnalyticsModule } from '../m
+odules/analytics/index.js'
+src\main\index.js:21:import { MediaModule } from '../modul
+es/media/index.js'
+src\main\index.js:22:import { SettingsModule } from '../mo
+dules/settings/index.js'
+src\main\index.js:23:import { EmailModule } from '../modul
+es/email/index.js'
+src\main\index.js:24:import { CoreModule } from '../module
+s/core/index.js'
+src\main\index.js:31:// Fix for __dirname in ES modules
+src\main\index.js:108:  runtimeRegistry.register('moduleMa
+nager', moduleManager, {
+src\main\index.js:120:  // Create and register modules
+src\main\index.js:129:  // Install and register modules
+src\main\index.js:130:  await moduleManager.install('accou
+nts', accountModule, { priority: 100 });
+src\main\index.js:131:  await moduleManager.install('publi
+sh', publishModule, { priority: 90 });
+src\main\index.js:132:  await moduleManager.install('analy
+tics', analyticsModule, { priority: 80 });
+src\main\index.js:133:  await moduleManager.install('media
+', mediaModule, { priority: 70 });
+src\main\index.js:134:  await moduleManager.install('setti
+ngs', settingsModule, { priority: 60 });
+src\main\index.js:135:  await moduleManager.install('email
+', emailModule, { priority: 50 });
+src\main\index.js:136:  await moduleManager.install('core'
+, coreModule, { priority: 200 });
+src\main\index.js:139:  await moduleManager.register('acco
+unts');
+src\main\index.js:140:  await moduleManager.register('publ
+ish');
+src\main\index.js:141:  await moduleManager.register('anal
+ytics');
+src\main\index.js:142:  await moduleManager.register('medi
+a');
+src\main\index.js:143:  await moduleManager.register('sett
+ings');
+src\main\index.js:144:  await moduleManager.register('emai
+l');
+src\main\index.js:145:  await moduleManager.register('core
+');
+src\main\index.js:147:  // Initialize modules
+src\main\index.js:148:  await moduleManager.init('accounts
+');
+src\main\index.js:149:  await moduleManager.init('publish'
+);
+src\main\index.js:150:  await moduleManager.init('analytic
+s');
+src\main\index.js:151:  await moduleManager.init('media');
+src\main\index.js:152:  await moduleManager.init('settings
+');
+src\main\index.js:153:  await moduleManager.init('email');
+src\main\index.js:154:  await moduleManager.init('core');
+src\main\index.js:156:  // Start modules
+src\main\index.js:157:  await moduleManager.start('account
+s');
+src\main\index.js:158:  await moduleManager.start('publish
+');
+src\main\index.js:159:  await moduleManager.start('analyti
+cs');
+src\main\index.js:160:  await moduleManager.start('media')
+;
+src\main\index.js:161:  await moduleManager.start('setting
+s');
+src\main\index.js:162:  await moduleManager.start('email')
+;
+src\main\index.js:163:  await moduleManager.start('core');
+src\modules\accounts\index.js:2: * @file src/modules/accou
+nts/index.js
+src\modules\analytics\index.js:2: * @file src/modules/anal
+ytics/index.js
+src\modules\core\index.js:2: * @file src/modules/core/inde
+x.js
+src\modules\email\index.js:2: * @file src/modules/email/in
+dex.js
+src\modules\media\index.js:2: * @file src/modules/media/in
+dex.js
+src\modules\publish\index.js:2: * @file src/modules/publis
+h/index.js
+src\modules\settings\index.js:2: * @file src/modules/setti
+ngs/index.js
+
+
